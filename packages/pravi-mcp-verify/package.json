@@ -1,0 +1,34 @@
+{
+  "name": "pravi-mcp-verify",
+  "version": "0.1.0",
+  "description": "Conformance and tool-design checks for remote MCP servers",
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./lib/client.mjs"
+  },
+  "bin": {
+    "pravi-mcp-verify": "./cli.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "cli.mjs",
+    "lib",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "testing",
+    "lint",
+    "conformance"
+  ],
+  "scripts": {
+    "test": "node test.mjs"
+  }
+}
