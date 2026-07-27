@@ -114,7 +114,15 @@ export class OAuthMCP extends McpAgent<Env, never, Props> {
       {
         description:
           "List the authenticated user's repositories, most recently updated first.",
-        inputSchema: { limit: z.number().int().min(1).max(50).default(10) },
+        inputSchema: {
+          limit: z
+            .number()
+            .int()
+            .min(1)
+            .max(50)
+            .default(10)
+            .describe("Maximum number of repositories to return."),
+        },
       },
       async ({ limit }) => {
         const res = await this.github(`/user/repos?sort=updated&per_page=${limit}`);
