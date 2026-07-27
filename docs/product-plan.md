@@ -78,12 +78,23 @@ This is cheap to maintain and rare enough to be a signature.
 
 1. ~~**`oauth-mcp`**~~ — ✅ done. The reference OAuth template, with 25
    protocol-level checks in `npm run verify`.
-2. **`npx create-pravi-mcp`** — scaffolding CLI. This is distribution: how people
-   find the repo and how they share it.
-3. **MCP server test harness** — extract the verification scripts from
-   `hello-mcp` and `oauth-mcp` into something reusable. There's no good story for
-   testing MCP servers, and this may be more original than another template.
-4. **Breadth** — `proxy-mcp` (wrap a REST API), `data-mcp` (D1/R2/KV).
+2. ~~**`npx create-pravi-mcp`**~~ — ✅ done. Scaffolding CLI, 41 tests.
+3. ~~**MCP server test harness**~~ — ✅ done as
+   [`pravi-mcp-verify`](../packages/pravi-mcp-verify/). Grew into something
+   better than a test harness: a **linter** for MCP servers. Protocol
+   conformance is the easy part that the SDK already handles; the checks nobody
+   else runs are the design ones — undocumented parameters, descriptions that
+   restate the tool name, `structuredContent` with no `outputSchema`. It found
+   four real defects in our own templates on first run.
+4. ~~**`proxy-mcp`**~~ — ✅ done. Curated REST→MCP with parameter flattening.
+5. **Next** — `data-mcp` (D1/R2/KV), and publishing both packages to npm.
+
+### Publishing note
+
+Templates deliberately do **not** take a dependency on `pravi-mcp-verify`. An
+unpublished devDependency would make `npm install` hard-fail, breaking every
+template. They stay standalone and reference it via `npx` instead. Once it's on
+npm, `oauth-mcp`'s bespoke script can shrink to a call into the library.
 
 `proxy-mcp` was previously #1, back when this was going to be a business and it
 was the wedge. As an OSS template it's useful but not urgent.
@@ -105,7 +116,7 @@ Every template must be:
 |---|---|---|
 | [hello-mcp](../templates/hello-mcp/) | ✅ working | Compute, DO-backed state, external API calls |
 | [oauth-mcp](../templates/oauth-mcp/) | ✅ working | OAuth 2.1, upstream IdP, consent, per-user tools |
-| proxy-mcp | planned | Wrap a REST API; OpenAPI → MCP curation |
+| [proxy-mcp](../templates/proxy-mcp/) | ✅ working | Wrap a REST API; curation over generation |
 | data-mcp | planned | D1 / R2 / KV bindings |
 
 ## Technical decisions worth keeping

@@ -35,9 +35,23 @@ export class HelloMCP extends McpAgent<Env, State, {}> {
       {
         description:
           "Roll dice using standard notation and return the individual rolls and total.",
+        // .describe() flows into the JSON Schema the model sees. Without it the
+        // model gets a bare type and has to guess what the parameter means.
         inputSchema: {
-          sides: z.number().int().min(2).max(1000).default(6),
-          count: z.number().int().min(1).max(100).default(1),
+          sides: z
+            .number()
+            .int()
+            .min(2)
+            .max(1000)
+            .default(6)
+            .describe("Number of sides on each die, e.g. 20 for a d20."),
+          count: z
+            .number()
+            .int()
+            .min(1)
+            .max(100)
+            .default(1)
+            .describe("How many dice to roll."),
         },
       },
       async ({ sides, count }) => {
@@ -64,8 +78,12 @@ export class HelloMCP extends McpAgent<Env, State, {}> {
         description:
           "Store a short note under a key. Notes persist for this MCP session.",
         inputSchema: {
-          key: z.string().min(1).max(64),
-          value: z.string().min(1).max(4096),
+          key: z
+            .string()
+            .min(1)
+            .max(64)
+            .describe("Short identifier to store the note under, e.g. \"project\"."),
+          value: z.string().min(1).max(4096).describe("The note text to store."),
         },
       },
       async ({ key, value }) => {
@@ -79,7 +97,13 @@ export class HelloMCP extends McpAgent<Env, State, {}> {
       {
         description:
           "Read back a note stored with `remember`. Omit the key to list every key.",
-        inputSchema: { key: z.string().max(64).optional() },
+        inputSchema: {
+          key: z
+            .string()
+            .max(64)
+            .optional()
+            .describe("Key of the note to read back. Omit to list all stored keys."),
+        },
       },
       async ({ key }) => {
         const { notes } = this.state;
@@ -112,7 +136,13 @@ export class HelloMCP extends McpAgent<Env, State, {}> {
       {
         description:
           "Get the current weather for a city or place name, via the Open-Meteo public API.",
-        inputSchema: { place: z.string().min(1).max(120) },
+        inputSchema: {
+          place: z
+            .string()
+            .min(1)
+            .max(120)
+            .describe("City or place name to look up, e.g. \"Austin\" or \"Paris, France\"."),
+        },
       },
       async ({ place }) => {
         // Two subrequests. The free plan allows 50 per request, and time spent

@@ -47,6 +47,11 @@ const NEXT_STEPS = {
     "npm run dev          # http://localhost:8787",
     "npm run verify       # 25 protocol checks, in a second terminal",
   ],
+  "proxy-mcp": [
+    "npm install",
+    "npm run dev          # http://localhost:8787 — wraps a public API, no key needed",
+    "npm run verify       # checks tool design too, in a second terminal",
+  ],
 };
 
 const DEFAULT_STEPS = ["npm install", "npm run dev"];

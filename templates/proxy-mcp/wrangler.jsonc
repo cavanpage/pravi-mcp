@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  "name": "proxy-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+
+  "durable_objects": {
+    "bindings": [{ "name": "PROXY_MCP", "class_name": "ProxyMCP" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProxyMCP"] }],
+
+  "observability": { "enabled": true }
+
+  // Upstream API credentials, if yours needs them. Never put these in this file:
+  //   npx wrangler secret put API_KEY
+}
