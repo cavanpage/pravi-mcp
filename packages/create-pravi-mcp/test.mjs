@@ -47,6 +47,7 @@ try {
   check("--list exits 0", list.code === 0, list.stderr);
   check("--list finds hello-mcp", list.stdout.includes("hello-mcp"));
   check("--list finds oauth-mcp", list.stdout.includes("oauth-mcp"));
+  check("--list finds proxy-mcp", list.stdout.includes("proxy-mcp"));
   check("--list shows descriptions", /hello-mcp\t\S/.test(list.stdout), JSON.stringify(list.stdout));
 
   const help = await cli(["--help"]);
@@ -96,6 +97,16 @@ try {
   const oauthWrangler = await readFile(join(oauthDir, "wrangler.jsonc"), "utf8");
   check("OAUTH_KV binding survives rename", oauthWrangler.includes('"binding": "OAUTH_KV"'));
   check("mentions the verify step", oauth.stdout.includes("npm run verify"), oauth.stdout);
+
+  console.log("\nProxy template");
+  const proxyDir = join(work, "api-server");
+  const proxy = await cli(["api-server", "--template", "proxy-mcp"], { cwd: work });
+  check("scaffold exits 0", proxy.code === 0, proxy.stderr);
+  check("copies the REST engine", existsSync(join(proxyDir, "src/rest.ts")));
+  check("copies endpoint definitions", existsSync(join(proxyDir, "src/endpoints.ts")));
+  const proxyWrangler = await readFile(join(proxyDir, "wrangler.jsonc"), "utf8");
+  check("PROXY_MCP binding survives rename", proxyWrangler.includes('"name": "PROXY_MCP"'));
+  check("project name applied", proxyWrangler.includes('"name": "api-server"'));
 
   console.log("\nError handling");
   const unknown = await cli(["x", "--template", "does-not-exist"], { cwd: work });
