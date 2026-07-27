@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Rename this to claim your own <name>.<subdomain>.workers.dev URL.
+  "name": "hello-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Gives you a free https://hello-mcp.<your-subdomain>.workers.dev URL.
+  "workers_dev": true,
+
+  // McpAgent stores each MCP session in a Durable Object.
+  // SQLite-backed DOs are included on the Workers Free plan.
+  "durable_objects": {
+    "bindings": [{ "name": "HELLO_MCP", "class_name": "HelloMCP" }]
+  },
+
+  // NEVER edit an existing migration tag after deploying — always append a new one.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["HelloMCP"] }],
+
+  // Free: 100k requests/day. Logs are sampled but free to enable.
+  "observability": { "enabled": true }
+}
