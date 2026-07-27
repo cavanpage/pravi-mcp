@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  "name": "oauth-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+
+  // MCP session state. SQLite-backed DOs are on the Workers Free plan.
+  "durable_objects": {
+    "bindings": [{ "name": "OAUTH_MCP", "class_name": "OAuthMCP" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["OAuthMCP"] }],
+
+  // REQUIRED, and the binding MUST be named OAUTH_KV — workers-oauth-provider
+  // looks it up by that exact name. It stores client registrations, auth codes,
+  // and tokens.
+  //   npx wrangler kv namespace create OAUTH_KV
+  // then replace the placeholder id below with the one it prints.
+  // (Local `wrangler dev` ignores the id and uses on-disk storage, so the
+  // placeholder is fine until you actually deploy.)
+  "kv_namespaces": [
+    { "binding": "OAUTH_KV", "id": "00000000000000000000000000000000" }
+  ],
+
+  // Comma-separated GitHub logins that get the admin-only tool. Not a secret.
+  "vars": { "ADMIN_LOGINS": "" },
+
+  "observability": { "enabled": true }
+
+  // Secrets — set with `wrangler secret put <NAME>`, never in this file:
+  //   GITHUB_CLIENT_ID
+  //   GITHUB_CLIENT_SECRET
+  //   COOKIE_ENCRYPTION_KEY   (openssl rand -hex 32)
+}

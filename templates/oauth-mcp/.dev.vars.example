@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+# Create a GitHub OAuth app at https://github.com/settings/developers
+# with callback URL http://localhost:8787/callback
+GITHUB_CLIENT_ID=your-github-oauth-app-client-id
+GITHUB_CLIENT_SECRET=your-github-oauth-app-client-secret
+# openssl rand -hex 32
+COOKIE_ENCRYPTION_KEY=replace-me-with-32-random-bytes-hex
