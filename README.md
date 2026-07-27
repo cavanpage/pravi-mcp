@@ -10,13 +10,18 @@ templates are that day, already done.
 ## Start here
 
 ```bash
-cd templates/hello-mcp
+npx create-pravi-mcp my-server --template hello-mcp
+cd my-server
 npm install
 npm run dev          # http://localhost:8787 — no Cloudflare account needed
 ```
 
 Then `npx wrangler login && npm run deploy` for a live
 `https://<name>.<subdomain>.workers.dev` URL on the free plan.
+
+Run `npx create-pravi-mcp` with no arguments to pick a template interactively,
+or clone a directory out of [templates/](templates/) by hand — each one is
+standalone.
 
 ## Templates
 
@@ -29,6 +34,8 @@ Then `npx wrangler login && npm run deploy` for a live
 
 Every template is standalone — clone the directory, `npm run deploy`, done.
 No framework, no account on anything but Cloudflare.
+
+Scaffolding CLI: [packages/create-pravi-mcp](packages/create-pravi-mcp/).
 
 ## Docs
 

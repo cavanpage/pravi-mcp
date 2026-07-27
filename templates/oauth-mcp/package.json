@@ -1,6 +1,7 @@
 {
   "name": "oauth-mcp",
   "version": "0.1.0",
+  "description": "OAuth 2.1 protected MCP server with GitHub sign-in and per-user tools",
   "private": true,
   "type": "module",
   "scripts": {

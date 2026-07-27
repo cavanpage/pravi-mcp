@@ -1,0 +1,31 @@
+{
+  "name": "create-pravi-mcp",
+  "version": "0.1.0",
+  "description": "Scaffold a remote MCP server for Cloudflare Workers",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "create-pravi-mcp": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "templates",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cloudflare",
+    "workers",
+    "template"
+  ],
+  "scripts": {
+    "//": "Templates live at the repo root; vendor them in at publish time so `npx` works offline.",
+    "prepack": "rm -rf templates && node ../../scripts/vendor-templates.mjs",
+    "postpack": "rm -rf templates",
+    "test": "node test.mjs"
+  }
+}
